@@ -48,4 +48,10 @@ Kontrol saat memilih ROI:
 
 Pengukuran menghasilkan file CSV pada folder `results/csv` berisi tinggi orang, koreksi bagian terpotong, lebar dan tinggi benda, serta jarak kamera. Nilai hasil dibandingkan dengan pengukuran manual menggunakan mistar melalui menu Evaluation untuk menilai akurasi.
 
-Pada pengujian, tinggi orang pada pasangan video frame ke-44 memberikan hasil sekitar 167 cm pada jarak sekitar 260 cm.
+<img width="572" height="301" alt="image" src="https://github.com/user-attachments/assets/6cc740cd-b0ea-40e9-9ba3-e3b40c268016" />
+
+
+https://github.com/user-attachments/assets/f1523c27-03a8-4bb0-bbf2-be950adcaceb
+
+
+Pada pengujian, tinggi orang pada pasangan video frame memberikan hasil sekitar 167 cm pada jarak sekitar 260 cm.
