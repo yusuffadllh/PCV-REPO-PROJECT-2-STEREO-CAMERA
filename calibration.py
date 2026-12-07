@@ -2,15 +2,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-
+from utils import PROJECT_ROOT
 
 def find_corners(image, board_size):
-    """Detect chessboard corners consistently for stereo calibration."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     found = False
     corners = None
     if hasattr(cv2, "findChessboardCornersSB"):
+
+
         found, corners = cv2.findChessboardCornersSB(
             gray, board_size, cv2.CALIB_CB_NORMALIZE_IMAGE
         )
@@ -28,7 +28,6 @@ def find_corners(image, board_size):
         0.001,
     )
     return cv2.cornerSubPix(gray, corners, (11, 11), (-1, -1), criteria)
-
 
 def corner_feature(corners, board_size, image_size):
     points = corners.reshape(-1, 2)
@@ -52,7 +51,6 @@ def corner_feature(corners, board_size, image_size):
         ],
         dtype=np.float64,
     )
-
 
 def extract_calibration_frames(
     left_video,
@@ -144,6 +142,8 @@ def extract_calibration_frames(
         if min(distances) >= 0.10:
             selected.append(candidate)
 
+
+
     for folder in (left_dir, right_dir):
         for old_file in folder.glob("pair_*.jpg"):
             old_file.unlink()
@@ -170,7 +170,6 @@ def extract_calibration_frames(
         "right_dir": right_dir,
     }
 
-
 def calibrate_stereo(
     left_dir,
     right_dir,
@@ -196,6 +195,7 @@ def calibrate_stereo(
         )
 
     board_size = (board_cols, board_rows)
+
     grid = np.zeros((board_rows * board_cols, 3), np.float32)
     grid[:, :2] = np.mgrid[0:board_cols, 0:board_rows].T.reshape(-1, 2)
     grid *= square_cm
@@ -251,6 +251,7 @@ def calibrate_stereo(
         )
     )
     baseline_cm = float(np.linalg.norm(T))
+
     if expected_baseline_cm is not None:
         expected = float(expected_baseline_cm)
         if expected > 0 and not (0.5 * expected <= baseline_cm <= 1.5 * expected):
@@ -333,7 +334,6 @@ def calibrate_stereo(
         "npz": output,
         "yaml": yaml_output,
     }
-
 
 def load_calibration(path=None):
     if path is None:

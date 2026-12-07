@@ -63,10 +63,12 @@ class StereoCamera:
             c.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
     def read(self):
-        self.left_cam.cap.read()
-        self.right_cam.cap.read()
-        ok_l, fl = self.left_cam.cap.read()
-        ok_r, fr = self.right_cam.cap.read()
+
+
+        self.left_cam.cap.grab()
+        self.right_cam.cap.grab()
+        ok_l, fl = self.left_cam.cap.retrieve()
+        ok_r, fr = self.right_cam.cap.retrieve()
         return (fl if ok_l else None), (fr if ok_r else None)
 
     def release(self):

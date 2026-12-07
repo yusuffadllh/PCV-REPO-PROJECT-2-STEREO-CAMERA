@@ -65,6 +65,7 @@ def _load_yaml(path):
         fs.release()
         raise RuntimeError("Gagal membaca YAML: {}".format(path))
     names = ["mtx_left", "dist_left", "mtx_right", "dist_right",
+             "K1", "D1", "K2", "D2",
              "R", "T", "R1", "R2", "P1", "P2", "Q", "image_size"]
     raw = {}
     for name in names:
@@ -73,16 +74,33 @@ def _load_yaml(path):
             raw[name] = node.mat()
     fs.release()
 
-    calib = {
-        "K1": raw["mtx_left"], "D1": raw["dist_left"],
-        "K2": raw["mtx_right"], "D2": raw["dist_right"],
-        "R": raw["R"], "T": raw["T"],
-        "R1": raw["R1"], "R2": raw["R2"],
-        "P1": raw["P1"], "P2": raw["P2"], "Q": raw["Q"],
-    }
     size = (640, 480)
     if "image_size" in raw:
         size = (int(raw["image_size"][0, 0]), int(raw["image_size"][1, 0]))
+    elif "image_width" in raw and "image_height" in raw:
+        w_node = fs.getNode("image_width")
+        h_node = fs.getNode("image_height")
+        if not w_node.empty() and not h_node.empty():
+            size = (int(w_node.real()), int(h_node.real()))
+
+    if "mtx_left" in raw:
+        calib = {
+            "K1": raw["mtx_left"], "D1": raw["dist_left"],
+            "K2": raw["mtx_right"], "D2": raw["dist_right"],
+            "R": raw["R"], "T": raw["T"],
+            "R1": raw["R1"], "R2": raw["R2"],
+            "P1": raw["P1"], "P2": raw["P2"], "Q": raw["Q"],
+        }
+    elif "K1" in raw:
+        calib = {
+            "K1": raw["K1"], "D1": raw["D1"],
+            "K2": raw["K2"], "D2": raw["D2"],
+            "R": raw["R"], "T": raw["T"],
+            "R1": raw["R1"], "R2": raw["R2"],
+            "P1": raw["P1"], "P2": raw["P2"], "Q": raw["Q"],
+        }
+    else:
+        raise RuntimeError("Format YAML kalibrasi tidak dikenal: {}".format(path))
     return _finalize(calib, size)
 
 def load_calibration_file(path):
