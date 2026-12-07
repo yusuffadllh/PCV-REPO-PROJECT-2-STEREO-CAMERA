@@ -11,8 +11,6 @@ def find_corners(image, board_size):
     found = False
     corners = None
     if hasattr(cv2, "findChessboardCornersSB"):
-        # Do not use EXHAUSTIVE here: on this dataset it produced inconsistent
-        # corner orderings between the two cameras and unstable rectification.
         found, corners = cv2.findChessboardCornersSB(
             gray, board_size, cv2.CALIB_CB_NORMALIZE_IMAGE
         )
@@ -146,8 +144,6 @@ def extract_calibration_frames(
         if min(distances) >= 0.10:
             selected.append(candidate)
 
-    # Hapus hanya hasil ekstraksi otomatis sebelumnya agar pasangan lama tidak
-    # tercampur dengan sesi kalibrasi yang baru.
     for folder in (left_dir, right_dir):
         for old_file in folder.glob("pair_*.jpg"):
             old_file.unlink()
@@ -255,7 +251,6 @@ def calibrate_stereo(
         )
     )
     baseline_cm = float(np.linalg.norm(T))
-    # Jangan menyimpan parameter yang jelas bertentangan dengan jarak fisik rig.
     if expected_baseline_cm is not None:
         expected = float(expected_baseline_cm)
         if expected > 0 and not (0.5 * expected <= baseline_cm <= 1.5 * expected):
