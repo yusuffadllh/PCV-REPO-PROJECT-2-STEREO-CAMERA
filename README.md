@@ -45,6 +45,12 @@ Kontrol:
 
 Video pada folder `video` berisi tampilan perekaman kedua kamera sekaligus. Program memotong panel kiri dan panel kanan dari video tersebut lalu memprosesnya sebagai pasangan stereo. Cara ini dipakai karena perekaman dilakukan dari satu layar yang menampilkan kedua kamera.
 
+## Demo
+
+Rekaman pengujian tersimpan pada folder `video` dan bisa diputar langsung:
+
+[video/record.mp4](video/record.mp4)
+
 ## Hasil
 
 Pengukuran yang tersimpan melalui tombol `s` menghasilkan file CSV pada folder `results` berisi waktu, jenis pengukuran, jarak dalam meter, lebar dan tinggi dalam centimeter. Nilai hasil dibandingkan dengan pengukuran manual menggunakan mistar untuk menilai akurasi.
